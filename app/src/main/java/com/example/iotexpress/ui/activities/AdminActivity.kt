@@ -32,6 +32,12 @@ class AdminActivity : AppCompatActivity() {
             startActivity(Intent(this, DemandInsightsActivity::class.java))
         }
 
+        binding.cardAnalytics.setOnClickListener {
+            startActivity(
+                Intent(this, AdminAnalyticsActivity::class.java)
+            )
+        }
+
         binding.btnLogout.setOnClickListener {
             AlertDialog.Builder(this)
                 .setTitle("Logout")

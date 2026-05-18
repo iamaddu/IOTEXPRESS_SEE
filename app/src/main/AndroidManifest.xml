@@ -39,5 +39,7 @@
         <activity android:name=".ui.activities.MyRentalsActivity" android:exported="false"/>
         <activity android:name=".ui.activities.WishlistActivity" android:exported="false"/>
         <activity android:name=".ui.activities.SellerOrdersActivity" android:exported="false"/>
+
+        <activity android:name=".ui.activities.AdminAnalyticsActivity"/>
     </application>
 </manifest>
