@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- IoT Brand Colors -->
+    <color name="primary">#2979FF</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="primary_light">#E3F2FD</color>
+
+    <!-- IoT Accent — circuit green -->
+    <color name="accent_green">#00E676</color>
+    <color name="accent_green_dark">#00C853</color>
+    <color name="accent_green_bg">#E8F5E9</color>
+
+    <!-- CTA Orange (for Add/Buy buttons only) -->
+    <color name="cta_orange">#FF6D00</color>
+    <color name="cta_orange_light">#FFF3E0</color>
+
+    <!-- Dark PCB Header -->
+    <color name="header_dark">#0D1B2A</color>
+    <color name="header_mid">#1B2A3B</color>
+    <color name="header_teal">#00695C</color>
+
+    <!-- Status Colors -->
+    <color name="status_ordered">#2979FF</color>
+    <color name="status_packed">#FF9800</color>
+    <color name="status_shipped">#9C27B0</color>
+    <color name="status_delivered">#00C853</color>
+
+    <!-- Neutral -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="background">#F4F6F9</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="divider">#E8EDF2</color>
+
+    <!-- Text -->
+    <color name="text_primary">#0D1B2A</color>
+    <color name="text_secondary">#546E7A</color>
+    <color name="text_hint">#90A4AE</color>
+    <color name="text_on_dark">#FFFFFF</color>
+
+    <!-- Semantic -->
+    <color name="success">#00C853</color>
+    <color name="warning">#FF9800</color>
+    <color name="error">#F44336</color>
+    <color name="info">#2979FF</color>
+</resources>

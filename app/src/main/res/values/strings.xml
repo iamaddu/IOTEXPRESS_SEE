@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IoT Express</string>
+    <string name="login">Login</string>
+    <string name="signup">Sign Up</string>
+</resources>

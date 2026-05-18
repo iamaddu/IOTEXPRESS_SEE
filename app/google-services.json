@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "106858784216",
+    "project_id": "iot-express-ac22f",
+    "storage_bucket": "iot-express-ac22f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:106858784216:android:11b3b608b6d271e101bead",
+        "android_client_info": {
+          "package_name": "com.example.iotexpress"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrykJK1v8VZ_H_7B3PqsBVsXruK3pQXQQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
