@@ -10,7 +10,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
-
 class AdminActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAdminBinding
@@ -23,13 +22,13 @@ class AdminActivity : AppCompatActivity() {
         binding.btnBack.setOnClickListener { finish() }
 
         // ✅ FIX: View Orders goes to ALL ORDERS page, NOT seller dashboard
-        binding.cardSellers.setOnClickListener {
-            startActivity(Intent(this, SellerOrdersActivity::class.java))
-        }
 
         // ✅ Demand Insights
         binding.cardDemand.setOnClickListener {
             startActivity(Intent(this, DemandInsightsActivity::class.java))
+        }
+        binding.cardProducts.setOnClickListener {
+            startActivity(Intent(this, AdminProductsActivity::class.java))
         }
 
         binding.btnLogout.setOnClickListener {

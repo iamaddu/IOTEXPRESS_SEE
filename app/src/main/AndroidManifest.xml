@@ -24,6 +24,9 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ui.activities.AdminProductsActivity"/>
+        <activity android:name=".ui.activities.AdminEditProductActivity"/>
+
         <activity android:name=".ui.activities.SignupActivity" android:exported="false" />
         <activity android:name=".ui.activities.ForgotPasswordActivity" android:exported="false" />
         <activity android:name=".ui.activities.MainActivity" android:exported="false" />

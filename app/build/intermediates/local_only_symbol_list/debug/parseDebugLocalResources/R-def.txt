@@ -48,6 +48,7 @@ id btnAddProduct
 id btnAddToCart
 id btnAddToCartFromWishlist
 id btnAdmin
+id btnApplyDiscount
 id btnBack
 id btnChangePic
 id btnCheckout
@@ -67,6 +68,7 @@ id btnRent
 id btnRentNow
 id btnRentals
 id btnReset
+id btnSave
 id btnSellerDashboard
 id btnSend
 id btnSignup
@@ -75,12 +77,13 @@ id btnViewOrders
 id btnWishlist
 id cardDemand
 id cardLowStock
-id cardSellers
+id cardProducts
 id categoryCard
 id emptyLayout
 id etAddress
 id etConfirmPassword
 id etDescription
+id etDiscount
 id etEmail
 id etMessage
 id etName
@@ -113,6 +116,7 @@ id nav_orders
 id nav_profile
 id progressBar
 id quantityLayout
+id recyclerProducts
 id rvCart
 id rvCategories
 id rvDemand
@@ -123,6 +127,7 @@ id rvRentals
 id rvWishlist
 id scrollView
 id spCategory
+id spinnerCategory
 id statsLayout
 id step1Icon
 id step2Icon
@@ -201,6 +206,8 @@ id tvWishlistName
 id tvWishlistPrice
 layout activity_add_product
 layout activity_admin
+layout activity_admin_edit_product
+layout activity_admin_products
 layout activity_ai_assistant
 layout activity_checkout
 layout activity_demand_insights
@@ -219,6 +226,7 @@ layout fragment_cart
 layout fragment_home
 layout fragment_orders
 layout fragment_profile
+layout item_admin_product
 layout item_cart
 layout item_category
 layout item_demand

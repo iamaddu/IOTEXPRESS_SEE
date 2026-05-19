@@ -3292,6 +3292,7 @@ id btnAddProduct
 id btnAddToCart
 id btnAddToCartFromWishlist
 id btnAdmin
+id btnApplyDiscount
 id btnBack
 id btnChangePic
 id btnCheckout
@@ -3311,6 +3312,7 @@ id btnRent
 id btnRentNow
 id btnRentals
 id btnReset
+id btnSave
 id btnSellerDashboard
 id btnSend
 id btnSignup
@@ -3323,7 +3325,7 @@ id callMeasure
 id cancel_button
 id cardDemand
 id cardLowStock
-id cardSellers
+id cardProducts
 id carryVelocity
 id categoryCard
 id center
@@ -3408,6 +3410,7 @@ id escape
 id etAddress
 id etConfirmPassword
 id etDescription
+id etDiscount
 id etEmail
 id etMessage
 id etName
@@ -3622,6 +3625,7 @@ id quantityLayout
 id radio
 id ratio
 id rectangles
+id recyclerProducts
 id report_drawn
 id reverseSawtooth
 id right
@@ -3679,6 +3683,7 @@ id south
 id spCategory
 id spacer
 id special_effects_controller_view_tag
+id spinnerCategory
 id spline
 id split_action_bar
 id spread
@@ -3966,6 +3971,8 @@ layout abc_select_dialog_material
 layout abc_tooltip
 layout activity_add_product
 layout activity_admin
+layout activity_admin_edit_product
+layout activity_admin_products
 layout activity_ai_assistant
 layout activity_checkout
 layout activity_demand_insights
@@ -4004,6 +4011,7 @@ layout fragment_orders
 layout fragment_profile
 layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
+layout item_admin_product
 layout item_cart
 layout item_category
 layout item_demand

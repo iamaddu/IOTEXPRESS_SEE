@@ -4,7 +4,7 @@
             "outputFile": "com.example.iotexpress.app-mergeDebugResources-46:/values-fr-rCA/values-fr-rCA.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\harsh\\.gradle\\caches\\8.13\\transforms\\e5e1b4311a94f16f04051ef7356cfb9d\\transformed\\material-1.12.0\\res\\values-fr-rCA\\values-fr-rCA.xml",
+                    "source": "C:\\Users\\depka\\.gradle\\caches\\8.13\\transforms\\e5e1b4311a94f16f04051ef7356cfb9d\\transformed\\material-1.12.0\\res\\values-fr-rCA\\values-fr-rCA.xml",
                     "from": {
                         "startLines": "2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -23,7 +23,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\harsh\\.gradle\\caches\\8.13\\transforms\\10718dcde384f5120869782bdcc8c101\\transformed\\play-services-base-18.0.1\\res\\values-fr-rCA\\values.xml",
+                    "source": "C:\\Users\\depka\\.gradle\\caches\\8.13\\transforms\\10718dcde384f5120869782bdcc8c101\\transformed\\play-services-base-18.0.1\\res\\values-fr-rCA\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
@@ -40,58 +40,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\harsh\\.gradle\\caches\\8.13\\transforms\\ea06285e225ce5a4d6491835388557f9\\transformed\\core-1.13.1\\res\\values-fr-rCA\\values-fr-rCA.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,153,255,354,456,560,664,778",
-                        "endColumns": "97,101,98,101,103,103,113,100",
-                        "endOffsets": "148,250,349,451,555,659,773,874"
-                    },
-                    "to": {
-                        "startLines": "40,41,42,43,44,45,46,140",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "3813,3911,4013,4112,4214,4318,4422,13210",
-                        "endColumns": "97,101,98,101,103,103,113,100",
-                        "endOffsets": "3906,4008,4107,4209,4313,4417,4531,13306"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\harsh\\.gradle\\caches\\8.13\\transforms\\3c9da79498ead61ffa106f24cd5c89fe\\transformed\\play-services-basement-18.3.0\\res\\values-fr-rCA\\values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "199",
-                        "endColumns": "156",
-                        "endOffsets": "355"
-                    },
-                    "to": {
-                        "startLines": "58",
-                        "startColumns": "4",
-                        "startOffsets": "5906",
-                        "endColumns": "160",
-                        "endOffsets": "6062"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\harsh\\.gradle\\caches\\8.13\\transforms\\746a0cee78dbbc7d970aa38b8547245c\\transformed\\credentials-1.2.0-rc01\\res\\values-fr-rCA\\values-fr-rCA.xml",
-                    "from": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "55,171",
-                        "endColumns": "115,118",
-                        "endOffsets": "166,285"
-                    },
-                    "to": {
-                        "startLines": "33,34",
-                        "startColumns": "4,4",
-                        "startOffsets": "3083,3199",
-                        "endColumns": "115,118",
-                        "endOffsets": "3194,3313"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\harsh\\.gradle\\caches\\8.13\\transforms\\a21d93d04fddcfeb0fe9971593736c9e\\transformed\\browser-1.4.0\\res\\values-fr-rCA\\values-fr-rCA.xml",
+                    "source": "C:\\Users\\depka\\.gradle\\caches\\8.13\\transforms\\a21d93d04fddcfeb0fe9971593736c9e\\transformed\\browser-1.4.0\\res\\values-fr-rCA\\values-fr-rCA.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",
@@ -108,7 +57,58 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\harsh\\.gradle\\caches\\8.13\\transforms\\549b7b645b54783895ddb9e230f63185\\transformed\\appcompat-1.7.0\\res\\values-fr-rCA\\values-fr-rCA.xml",
+                    "source": "C:\\Users\\depka\\.gradle\\caches\\8.13\\transforms\\746a0cee78dbbc7d970aa38b8547245c\\transformed\\credentials-1.2.0-rc01\\res\\values-fr-rCA\\values-fr-rCA.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,171",
+                        "endColumns": "115,118",
+                        "endOffsets": "166,285"
+                    },
+                    "to": {
+                        "startLines": "33,34",
+                        "startColumns": "4,4",
+                        "startOffsets": "3083,3199",
+                        "endColumns": "115,118",
+                        "endOffsets": "3194,3313"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\depka\\.gradle\\caches\\8.13\\transforms\\ea06285e225ce5a4d6491835388557f9\\transformed\\core-1.13.1\\res\\values-fr-rCA\\values-fr-rCA.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,153,255,354,456,560,664,778",
+                        "endColumns": "97,101,98,101,103,103,113,100",
+                        "endOffsets": "148,250,349,451,555,659,773,874"
+                    },
+                    "to": {
+                        "startLines": "40,41,42,43,44,45,46,140",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "3813,3911,4013,4112,4214,4318,4422,13210",
+                        "endColumns": "97,101,98,101,103,103,113,100",
+                        "endOffsets": "3906,4008,4107,4209,4313,4417,4531,13306"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\depka\\.gradle\\caches\\8.13\\transforms\\3c9da79498ead61ffa106f24cd5c89fe\\transformed\\play-services-basement-18.3.0\\res\\values-fr-rCA\\values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "199",
+                        "endColumns": "156",
+                        "endOffsets": "355"
+                    },
+                    "to": {
+                        "startLines": "58",
+                        "startColumns": "4",
+                        "startOffsets": "5906",
+                        "endColumns": "160",
+                        "endOffsets": "6062"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\depka\\.gradle\\caches\\8.13\\transforms\\549b7b645b54783895ddb9e230f63185\\transformed\\appcompat-1.7.0\\res\\values-fr-rCA\\values-fr-rCA.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",

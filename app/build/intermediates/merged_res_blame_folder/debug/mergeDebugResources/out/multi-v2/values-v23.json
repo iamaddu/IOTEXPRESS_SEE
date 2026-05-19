@@ -4,7 +4,7 @@
             "outputFile": "com.example.iotexpress.app-mergeDebugResources-46:/values-v23/values-v23.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\harsh\\.gradle\\caches\\8.13\\transforms\\ccc1e1eeff22ab436ec0c05990e84ceb\\transformed\\cardview-1.0.0\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\depka\\.gradle\\caches\\8.13\\transforms\\ccc1e1eeff22ab436ec0c05990e84ceb\\transformed\\cardview-1.0.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -23,7 +23,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\harsh\\.gradle\\caches\\8.13\\transforms\\e5e1b4311a94f16f04051ef7356cfb9d\\transformed\\material-1.12.0\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\depka\\.gradle\\caches\\8.13\\transforms\\e5e1b4311a94f16f04051ef7356cfb9d\\transformed\\material-1.12.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,5,9,13,16,19,22,25,28,32",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4",
@@ -42,7 +42,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\harsh\\.gradle\\caches\\8.13\\transforms\\549b7b645b54783895ddb9e230f63185\\transformed\\appcompat-1.7.0\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\depka\\.gradle\\caches\\8.13\\transforms\\549b7b645b54783895ddb9e230f63185\\transformed\\appcompat-1.7.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,20,34,35,36,39,43,44,45,46",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4",

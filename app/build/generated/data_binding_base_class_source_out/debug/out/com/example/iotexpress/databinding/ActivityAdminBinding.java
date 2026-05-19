@@ -32,7 +32,7 @@ public final class ActivityAdminBinding implements ViewBinding {
   public final CardView cardDemand;
 
   @NonNull
-  public final CardView cardSellers;
+  public final CardView cardProducts;
 
   @NonNull
   public final TextView tvTotalOrders;
@@ -44,14 +44,14 @@ public final class ActivityAdminBinding implements ViewBinding {
   public final TextView tvTotalRevenue;
 
   private ActivityAdminBinding(@NonNull NestedScrollView rootView, @NonNull ImageView btnBack,
-      @NonNull Button btnLogout, @NonNull CardView cardDemand, @NonNull CardView cardSellers,
+      @NonNull Button btnLogout, @NonNull CardView cardDemand, @NonNull CardView cardProducts,
       @NonNull TextView tvTotalOrders, @NonNull TextView tvTotalProducts,
       @NonNull TextView tvTotalRevenue) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnLogout = btnLogout;
     this.cardDemand = cardDemand;
-    this.cardSellers = cardSellers;
+    this.cardProducts = cardProducts;
     this.tvTotalOrders = tvTotalOrders;
     this.tvTotalProducts = tvTotalProducts;
     this.tvTotalRevenue = tvTotalRevenue;
@@ -102,9 +102,9 @@ public final class ActivityAdminBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.cardSellers;
-      CardView cardSellers = ViewBindings.findChildViewById(rootView, id);
-      if (cardSellers == null) {
+      id = R.id.cardProducts;
+      CardView cardProducts = ViewBindings.findChildViewById(rootView, id);
+      if (cardProducts == null) {
         break missingId;
       }
 
@@ -127,7 +127,7 @@ public final class ActivityAdminBinding implements ViewBinding {
       }
 
       return new ActivityAdminBinding((NestedScrollView) rootView, btnBack, btnLogout, cardDemand,
-          cardSellers, tvTotalOrders, tvTotalProducts, tvTotalRevenue);
+          cardProducts, tvTotalOrders, tvTotalProducts, tvTotalRevenue);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
