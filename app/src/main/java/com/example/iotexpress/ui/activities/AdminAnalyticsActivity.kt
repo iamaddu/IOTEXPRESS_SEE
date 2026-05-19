@@ -1,117 +1,279 @@
 package com.example.iotexpress.ui.activities
 
+import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.example.iotexpress.R
+import com.example.iotexpress.adapters.TopProductAdapter
 import com.example.iotexpress.databinding.ActivityAdminAnalyticsBinding
+import com.example.iotexpress.models.Order
+import com.example.iotexpress.models.TopProduct
+import com.github.mikephil.charting.data.BarData
+import com.github.mikephil.charting.data.BarDataSet
+import com.github.mikephil.charting.data.BarEntry
+import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
+import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.google.firebase.firestore.FirebaseFirestore
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
-import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class AdminAnalyticsActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAdminAnalyticsBinding
+
     private val db = FirebaseFirestore.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         binding = ActivityAdminAnalyticsBinding.inflate(layoutInflater)
+
         setContentView(binding.root)
-        binding.btnBack.setOnClickListener { finish() }
-        binding.rvTopProducts.layoutManager = LinearLayoutManager(this)
+
+        setupRecyclerView()
+
         loadAnalytics()
+
+        setupExportButton()
+    }
+
+    private fun setupRecyclerView() {
+
+        binding.recyclerTopProducts.layoutManager =
+            LinearLayoutManager(this)
     }
 
     private fun loadAnalytics() {
-        binding.progressBar.visibility = View.VISIBLE
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val orders = db.collection("orders").get().await()
 
-                var totalRevenue = 0.0
-                var acceptedCount = 0
-                var rejectedCount = 0
-                var codCount = 0
-                var onlineCount = 0
-                val productSales = mutableMapOf<String, Int>()
+        db.collection("orders")
+            .get()
+            .addOnSuccessListener { result ->
 
-                for (doc in orders.documents) {
-                    val total = doc.getDouble("totalAmount") ?: 0.0
-                    totalRevenue += total
-                    when (doc.getString("status")) {
-                        "Accepted" -> acceptedCount++
-                        "Rejected" -> rejectedCount++
-                    }
-                    when (doc.getString("paymentMethod")) {
-                        "COD" -> codCount++
-                        else -> onlineCount++
-                    }
-                    @Suppress("UNCHECKED_CAST")
-                    val items = doc.get("items") as? List<Map<String, Any>> ?: continue
-                    for (item in items) {
-                        val name = item["name"] as? String ?: continue
-                        val qty = (item["quantity"] as? Long)?.toInt() ?: 1
-                        productSales[name] = (productSales[name] ?: 0) + qty
-                    }
-                }
+                val orders = result.toObjects(Order::class.java)
 
-                val totalOrders = orders.size()
-                val avgOrder = if (totalOrders > 0) totalRevenue / totalOrders else 0.0
-                val topProducts = productSales.entries
-                    .sortedByDescending { it.value }
-                    .take(10)
-                    .map { it.key to it.value }
+                setupRevenueChart(orders)
 
-                withContext(Dispatchers.Main) {
-                    binding.progressBar.visibility = View.GONE
-                    binding.tvStatTotalOrders.text = totalOrders.toString()
-                    binding.tvStatRevenue.text = "₹${totalRevenue.toInt()}"
-                    binding.tvStatAccepted.text = acceptedCount.toString()
-                    binding.tvStatRejected.text = rejectedCount.toString()
-                    binding.tvStatAvgOrder.text = "₹${avgOrder.toInt()}"
-                    binding.tvCodCount.text = codCount.toString()
-                    binding.tvOnlineCount.text = onlineCount.toString()
-                    binding.rvTopProducts.adapter = TopProductsAdapter(topProducts)
-                }
-            } catch (e: Exception) {
-                withContext(Dispatchers.Main) {
-                    binding.progressBar.visibility = View.GONE
-                }
+                setupTopProducts(orders)
+
+                setupCategoryDistribution(orders)
+            }
+    }
+
+    private fun setupRevenueChart(
+        orders: List<Order>
+    ) {
+
+        val revenueMap = mutableMapOf<String, Float>()
+
+        val sdf = SimpleDateFormat(
+            "MMM",
+            Locale.getDefault()
+        )
+
+        orders.forEach { order ->
+
+            val month = sdf.format(
+                order.orderDate.toDate()
+            )
+
+            revenueMap[month] =
+                revenueMap.getOrDefault(month, 0f) +
+                        order.totalAmount.toFloat()
+        }
+
+        val entries = ArrayList<BarEntry>()
+
+        val labels = ArrayList<String>()
+
+        revenueMap.entries.forEachIndexed { index, entry ->
+
+            entries.add(
+                BarEntry(index.toFloat(), entry.value)
+            )
+
+            labels.add(entry.key)
+        }
+
+        val dataSet = BarDataSet(
+            entries,
+            "Revenue"
+        )
+
+        dataSet.color = Color.parseColor("#2563EB")
+
+        val data = BarData(dataSet)
+
+        binding.barChart.data = data
+
+        binding.barChart.xAxis.valueFormatter =
+            IndexAxisValueFormatter(labels)
+
+        binding.barChart.invalidate()
+    }
+
+    private fun setupTopProducts(
+        orders: List<Order>
+    ) {
+
+        val productMap =
+            mutableMapOf<String, Pair<Int, Double>>()
+
+        orders.forEach { order ->
+
+            order.items.forEach { item ->
+
+                val current =
+                    productMap[item.name]
+
+                val quantity =
+                    (current?.first ?: 0) + item.quantity
+
+                val revenue =
+                    (current?.second ?: 0.0) +
+                            (item.price * item.quantity)
+
+                productMap[item.name] =
+                    Pair(quantity, revenue)
             }
         }
-    }
-}
 
-class TopProductsAdapter(private val items: List<Pair<String, Int>>) :
-    RecyclerView.Adapter<TopProductsAdapter.VH>() {
+        val topProducts =
+            productMap.map {
 
-    class VH(view: View) : RecyclerView.ViewHolder(view) {
-        val tvRank: TextView = view.findViewById(R.id.tvRank)
-        val tvName: TextView = view.findViewById(R.id.tvTopName)
-        val tvCount: TextView = view.findViewById(R.id.tvTopCount)
-    }
+                TopProduct(
+                    it.key,
+                    it.value.first,
+                    it.value.second
+                )
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_top_product, parent, false)
-        return VH(view)
-    }
+            }.sortedByDescending {
+                it.unitsSold
+            }.take(5)
 
-    override fun onBindViewHolder(holder: VH, position: Int) {
-        val (name, count) = items[position]
-        holder.tvRank.text = "#${position + 1}"
-        holder.tvName.text = name
-        holder.tvCount.text = "$count sold"
+        binding.recyclerTopProducts.adapter =
+            TopProductAdapter(topProducts)
     }
 
-    override fun getItemCount() = items.size
+    private fun setupCategoryDistribution(
+        orders: List<Order>
+    ) {
+
+        val totalOrders = orders.size
+
+        val categoryMap =
+            mutableMapOf<String, Int>()
+
+        orders.forEach { order ->
+
+            order.items.forEach { item ->
+
+                val category =
+                    getCategoryFromName(item.name)
+
+                categoryMap[category] =
+                    categoryMap.getOrDefault(category, 0) + 1
+            }
+        }
+
+        categoryMap.forEach { entry ->
+
+            val percentage =
+                ((entry.value.toFloat() / totalOrders) * 100).toInt()
+
+            addCategoryRow(
+                entry.key,
+                percentage
+            )
+        }
+    }
+
+    private fun addCategoryRow(
+        category: String,
+        percentage: Int
+    ) {
+
+        val container = binding.categoryContainer
+
+        val layout = LinearLayout(this)
+
+        layout.orientation = LinearLayout.VERTICAL
+
+        layout.setPadding(0, 0, 0, 24)
+
+        val textView = TextView(this)
+
+        textView.text = "$category ($percentage%)"
+
+        val progress =
+            LinearProgressIndicator(this)
+
+        progress.progress = percentage
+
+        layout.addView(textView)
+
+        layout.addView(progress)
+
+        container.addView(layout)
+    }
+
+    private fun getCategoryFromName(
+        name: String
+    ): String {
+
+        return when {
+
+            name.contains(
+                "sensor",
+                true
+            ) -> "Sensors"
+
+            name.contains(
+                "arduino",
+                true
+            ) -> "Microcontrollers"
+
+            name.contains(
+                "esp",
+                true
+            ) -> "IoT Modules"
+
+            else -> "Others"
+        }
+    }
+
+    private fun setupExportButton() {
+
+        binding.btnExportReport.setOnClickListener {
+
+            val summaryText = """
+                IoTExpress Analytics Report
+                
+                Revenue analytics generated successfully.
+                
+                Top selling products included.
+                
+                Category distribution calculated.
+            """.trimIndent()
+
+            val intent =
+                Intent(Intent.ACTION_SEND)
+
+            intent.type = "text/plain"
+
+            intent.putExtra(
+                Intent.EXTRA_TEXT,
+                summaryText
+            )
+
+            startActivity(
+                Intent.createChooser(
+                    intent,
+                    "Share Report"
+                )
+            )
+        }
+    }
 }

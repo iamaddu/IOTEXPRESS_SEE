@@ -13,11 +13,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.IotExpress"
-        android:usesCleartextTraffic="true"
-        android:networkSecurityConfig="@xml/network_security_config"
         tools:targetApi="31">
 
-        <!-- Launcher -->
         <activity
             android:name=".ui.activities.LoginActivity"
             android:exported="true">
@@ -27,39 +24,22 @@
             </intent-filter>
         </activity>
 
-        <!-- Core -->
         <activity android:name=".ui.activities.SignupActivity" android:exported="false" />
         <activity android:name=".ui.activities.ForgotPasswordActivity" android:exported="false" />
         <activity android:name=".ui.activities.MainActivity" android:exported="false" />
         <activity android:name=".ui.activities.HomeActivity" android:exported="false" />
         <activity android:name=".ui.activities.ProductDetailActivity" android:exported="false" />
         <activity android:name=".ui.activities.CheckoutActivity" android:exported="false" />
-
-        <!-- AI & Scanner -->
         <activity android:name=".ui.activities.AIAssistantActivity" android:exported="false" />
-        <activity android:name=".ui.activities.ComponentScannerActivity" android:exported="false" />
+        <activity android:name=".ui.activities.AdminActivity" android:exported="false"/>
+        <activity android:name=".ui.activities.SellerDashboardActivity" android:exported="false"/>
+        <activity android:name=".ui.activities.AddProductActivity" android:exported="false"/>
+        <activity android:name=".ui.activities.DemandInsightsActivity" android:exported="false"/>
+        <activity android:name=".ui.activities.RentalListActivity" android:exported="false"/>
+        <activity android:name=".ui.activities.MyRentalsActivity" android:exported="false"/>
+        <activity android:name=".ui.activities.WishlistActivity" android:exported="false"/>
+        <activity android:name=".ui.activities.SellerOrdersActivity" android:exported="false"/>
 
-        <!-- Buyer -->
-        <activity android:name=".ui.activities.RentalListActivity" android:exported="false" />
-        <activity android:name=".ui.activities.MyRentalsActivity" android:exported="false" />
-        <activity android:name=".ui.activities.WishlistActivity" android:exported="false" />
-
-        <!-- Seller -->
-        <activity android:name=".ui.activities.SellerDashboardActivity" android:exported="false" />
-        <activity android:name=".ui.activities.AddProductActivity" android:exported="false" />
-        <activity android:name=".ui.activities.SellerOrdersActivity" android:exported="false" />
-        <activity android:name=".ui.activities.SellerAnalyticsActivity" android:exported="false" />
-        <activity android:name=".ui.activities.SellerEditProductActivity" android:exported="false" />
-        <activity android:name=".ui.activities.SellerIncomingOrdersActivity" android:exported="false" />
-
-        <!-- Admin -->
-        <activity android:name=".ui.activities.AdminActivity" android:exported="false" />
-        <activity android:name=".ui.activities.DemandInsightsActivity" android:exported="false" />
-        <activity android:name=".ui.activities.AdminProductsActivity" android:exported="false" />
-        <activity android:name=".ui.activities.AdminEditProductActivity" android:exported="false" />
-        <activity android:name=".ui.activities.AdminAnalyticsActivity" android:exported="false" />
-        <activity android:name=".ui.activities.AdminProductApprovalActivity" android:exported="false" />
-        <activity android:name=".ui.activities.AdminProductSearchActivity" android:exported="false" />
-
+        <activity android:name=".ui.activities.AdminAnalyticsActivity"/>
     </application>
 </manifest>
